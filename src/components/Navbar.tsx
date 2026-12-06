@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { isInsuranceSegmentPath } from "@/lib/insuranceSegments";
 import {
   ChevronDown,
   ChevronRight,
@@ -182,6 +183,11 @@ const NAV_ITEMS: NavItem[] = [
 
 export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
   const pathname = usePathname();
+  const isInsurancePage = isInsuranceSegmentPath(pathname);
+  const brandLogoSrc = isInsurancePage ? "/img/add/inficare-logo.jpg" : "/img/sksl.jpg";
+  const brandLogoAlt = isInsurancePage
+    ? "IN & INFI Care - Insure Ensure & Secure"
+    : "SKS INFI - MSME | LOAN | INVESTMENT";
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
@@ -569,8 +575,8 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
                 className="inline-flex items-center shrink-0 no-underline cursor-pointer"
               >
                 <img
-                  src="/img/sksl.jpg"
-                  alt="SKS INFI - MSME | LOAN | INVESTMENT"
+                  src={brandLogoSrc}
+                  alt={brandLogoAlt}
                   style={{
                     height: isScrolled ? "38px" : "44px",
                     maxHeight: "48px",
@@ -910,8 +916,8 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
                   className="flex items-center cursor-pointer"
                 >
                   <img
-                    src="/img/sksl.jpg"
-                    alt="SKS INFI"
+                    src={brandLogoSrc}
+                    alt={isInsurancePage ? "IN & INFI Care" : "SKS INFI"}
                     style={{
                       height: "40px",
                       maxHeight: "42px",
