@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import EnquiryModal from "@/components/EnquiryModal";
 import SIPCalculator from "@/components/SIPCalculator";
 import { submitLoanEnquiry, submitPartnerEnquiry, submitContactEnquiry } from "@/lib/supabase";
+import { isInsuranceSegmentPath } from "@/lib/insuranceSegments";
 
 interface LegacyPageRendererProps {
   slug: string;
@@ -68,6 +69,7 @@ export default function LegacyPageRenderer({ slug, initialData }: LegacyPageRend
   const rawHtml = initialData?.html || "";
   const cleanHtml = sanitizeAndBalanceHtml(rawHtml);
   const jsonLd = initialData?.jsonLd || [];
+  const isInsuranceSegmentPage = isInsuranceSegmentPath(slug);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -1090,6 +1092,70 @@ export default function LegacyPageRenderer({ slug, initialData }: LegacyPageRend
             setModalOpen(true);
           }}
         />
+        {isInsuranceSegmentPage ? (
+          <div
+            className="w-full"
+            style={{
+              backgroundColor: "#fcfbf8",
+              borderBottom: "1px solid rgba(182, 148, 85, 0.22)",
+            }}
+          >
+            <div
+              className="mx-auto px-3 px-sm-4 py-2 d-flex align-items-center justify-content-start"
+              style={{ maxWidth: "1200px" }}
+            >
+              <div
+                className="d-inline-flex align-items-center gap-3 bg-white shadow-sm"
+                style={{
+                  border: "1px solid rgba(9, 75, 87, 0.14)",
+                  borderRadius: "14px",
+                  padding: "7px 14px",
+                }}
+              >
+                <img
+                  src="/img/add/inficare-logo.jpg"
+                  alt="IN & INFI Care — Insure Ensure & Secure"
+                  style={{
+                    height: "52px",
+                    width: "auto",
+                    objectFit: "contain",
+                    display: "block",
+                  }}
+                />
+                <div
+                  className="d-none d-sm-block"
+                  style={{
+                    borderLeft: "1px solid rgba(182, 148, 85, 0.35)",
+                    paddingLeft: "12px",
+                  }}
+                >
+                  <div
+                    style={{
+                      fontSize: "10.5px",
+                      fontWeight: 700,
+                      letterSpacing: "0.08em",
+                      textTransform: "uppercase",
+                      color: "#b69455",
+                      lineHeight: 1.2,
+                    }}
+                  >
+                    Insurance Segment
+                  </div>
+                  <div
+                    style={{
+                      fontSize: "12.5px",
+                      fontWeight: 600,
+                      color: "#094b57",
+                      lineHeight: 1.3,
+                    }}
+                  >
+                    IN &amp; INFI Care Advisory Desk
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        ) : null}
         {slug === "calculate_sip" || slug === "calculate_sip.php" ? (
           <main className="flex-1 max-w-[1240px] mx-auto px-4 sm:px-6 py-12 w-full">
             <SIPCalculator

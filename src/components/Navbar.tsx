@@ -3,7 +3,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { isInsuranceSegmentPath } from "@/lib/insuranceSegments";
 import {
   ChevronDown,
   ChevronRight,
@@ -183,7 +182,6 @@ const NAV_ITEMS: NavItem[] = [
 
 export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
   const pathname = usePathname();
-  const isInsurancePage = isInsuranceSegmentPath(pathname);
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
@@ -557,7 +555,7 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
             className="flex items-center justify-between gap-2 sm:gap-3 xl:gap-3.5"
           >
             {/* Left: Brand Logo & Tagline with subtle vertical divider */}
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center shrink-0">
               <a
                 href="/"
                 onClick={(e) => {
@@ -580,38 +578,9 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
                     objectFit: "contain",
                     transition: "height 0.25s ease"
                   }}
-                  className={
-                    isInsurancePage
-                      ? "block max-w-[92px] sm:max-w-[130px] xl:max-w-[155px]"
-                      : "block max-w-[135px] sm:max-w-[165px] xl:max-w-[185px]"
-                  }
+                  className="block max-w-[135px] sm:max-w-[165px] xl:max-w-[185px]"
                 />
               </a>
-              {isInsurancePage ? (
-                <>
-                  <span
-                    aria-hidden="true"
-                    style={{
-                      width: "1px",
-                      height: "28px",
-                      backgroundColor: "rgba(183, 131, 47, 0.45)"
-                    }}
-                    className="block shrink-0"
-                  />
-                  <img
-                    src="/img/add/inficare-logo.jpg"
-                    alt="IN & INFI Care - Insure Ensure & Secure"
-                    style={{
-                      height: isScrolled ? "38px" : "44px",
-                      maxHeight: "48px",
-                      width: "auto",
-                      objectFit: "contain",
-                      transition: "height 0.25s ease"
-                    }}
-                    className="block max-w-[78px] sm:max-w-[125px] xl:max-w-[150px] shrink-0"
-                  />
-                </>
-              ) : null}
               {/* Vertical gold divider after logo (Desktop xl only) */}
               <div
                 style={{
@@ -926,58 +895,32 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
             <div className="sks-drawer-panel">
               {/* Drawer Top Bar */}
               <div className="sks-drawer-header">
-                <div className="flex items-center gap-2">
-                  <a
-                    href="/"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setMobileMenuOpen(false);
-                      if (window.location.pathname === "/") {
-                        window.location.reload();
-                      } else {
-                        window.location.assign("/");
-                      }
+                <a
+                  href="/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setMobileMenuOpen(false);
+                    if (window.location.pathname === "/") {
+                      window.location.reload();
+                    } else {
+                      window.location.assign("/");
+                    }
+                  }}
+                  style={{ textDecoration: "none" }}
+                  className="flex items-center cursor-pointer"
+                >
+                  <img
+                    src="/img/sksl.jpg"
+                    alt="SKS INFI"
+                    style={{
+                      height: "40px",
+                      maxHeight: "42px",
+                      width: "auto",
+                      maxWidth: "155px",
+                      objectFit: "contain"
                     }}
-                    style={{ textDecoration: "none" }}
-                    className="flex items-center cursor-pointer"
-                  >
-                    <img
-                      src="/img/sksl.jpg"
-                      alt="SKS INFI"
-                      style={{
-                        height: "38px",
-                        maxHeight: "42px",
-                        width: "auto",
-                        maxWidth: isInsurancePage ? "105px" : "155px",
-                        objectFit: "contain"
-                      }}
-                    />
-                  </a>
-                  {isInsurancePage ? (
-                    <>
-                      <span
-                        aria-hidden="true"
-                        style={{
-                          width: "1px",
-                          height: "24px",
-                          backgroundColor: "rgba(183, 131, 47, 0.45)"
-                        }}
-                        className="block shrink-0"
-                      />
-                      <img
-                        src="/img/add/inficare-logo.jpg"
-                        alt="IN & INFI Care"
-                        style={{
-                          height: "38px",
-                          maxHeight: "42px",
-                          width: "auto",
-                          maxWidth: "95px",
-                          objectFit: "contain"
-                        }}
-                      />
-                    </>
-                  ) : null}
-                </div>
+                  />
+                </a>
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}
