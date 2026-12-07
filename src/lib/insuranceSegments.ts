@@ -24,14 +24,8 @@ export interface InsuranceHeadingParts {
 }
 
 const HEADING_MAP: Record<string, InsuranceHeadingParts> = {
-  why_insurance: {
-    line1: "Why Insurance Matters \u2014",
-    line2: "Trusted Insurance Advisor in India",
-  },
-  insurance: {
-    line1: "Why Insurance Matters \u2014",
-    line2: "Trusted Insurance Advisor in India",
-  },
+  why_insurance: { line1: "Trusted Insurance Advisor in India" },
+  insurance: { line1: "Trusted Insurance Advisor in India" },
   health: { line1: "Health Insurance Advisor in India" },
   term: { line1: "Term Insurance Advisor in India" },
   life: { line1: "Life Insurance Advisor in India" },
