@@ -1117,7 +1117,7 @@ export default function LegacyPageRenderer({ slug, initialData }: LegacyPageRend
                 }}
               />
               {insuranceHeading ? (
-                <h1
+                <div
                   className="sks-hero-title mb-0"
                   style={{ fontSize: "clamp(22px, 2.15vw, 30px)", lineHeight: 1.22 }}
                 >
@@ -1127,7 +1127,7 @@ export default function LegacyPageRenderer({ slug, initialData }: LegacyPageRend
                       <br className="d-none d-lg-inline" /> {insuranceHeading.line2}
                     </>
                   ) : null}
-                </h1>
+                </div>
               ) : null}
             </div>
           </div>
