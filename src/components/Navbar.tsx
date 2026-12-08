@@ -535,10 +535,10 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
       >
         <div
           style={{
-            maxWidth: isInsurancePage ? "1360px" : "1220px",
+            maxWidth: isInsurancePage ? "1380px" : "1220px",
             transition: "max-width 0.25s ease"
           }}
-          className="w-full mx-auto flex items-center justify-center gap-2.5 xl:gap-3"
+          className="w-full mx-auto flex items-center justify-center gap-2.5 xl:gap-3.5"
         >
         <div
           id="sks-navbar-oval-container"
@@ -893,14 +893,14 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
         {isInsurancePage ? (
           <div
             style={{
-              height: isScrolled ? "54px" : "60px",
-              backgroundColor: "#ffffff",
-              borderRadius: "18px",
-              padding: isScrolled ? "5px 12px" : "6px 14px",
-              border: "1.5px solid rgba(182, 148, 85, 0.48)",
+              height: isScrolled ? "56px" : "66px",
+              background: "linear-gradient(135deg, #ffffff 0%, #fcf4e1 100%)",
+              borderRadius: "20px",
+              padding: isScrolled ? "5px 14px" : "6px 18px",
+              border: "2px solid #b69455",
               boxShadow: isScrolled
-                ? "0 12px 35px rgba(0, 56, 64, 0.16), 0 3px 8px rgba(0, 0, 0, 0.05)"
-                : "0 8px 28px rgba(0, 56, 64, 0.11), 0 2px 6px rgba(0, 0, 0, 0.03)",
+                ? "0 0 0 3px rgba(182, 148, 85, 0.20), 0 12px 30px rgba(9, 75, 87, 0.18)"
+                : "0 0 0 4px rgba(182, 148, 85, 0.24), 0 10px 28px rgba(9, 75, 87, 0.18)",
               transition: "all 0.25s ease",
             }}
             className="hidden xl:flex items-center justify-center shrink-0"
@@ -909,10 +909,11 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
               src="/img/add/inficare-logo.jpg"
               alt="IN & INFICARE — Insure Ensure & Secure"
               style={{
-                height: isScrolled ? "40px" : "46px",
+                height: isScrolled ? "44px" : "52px",
                 width: "auto",
                 objectFit: "contain",
                 display: "block",
+                mixBlendMode: "multiply",
                 transition: "height 0.25s ease",
               }}
             />
@@ -920,14 +921,14 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
         ) : null}
         </div>
         {isInsurancePage ? (
-          <div className="mt-2 flex xl:hidden justify-center">
+          <div className="mt-2.5 flex xl:hidden justify-center">
             <div
               style={{
-                backgroundColor: "#ffffff",
-                borderRadius: "14px",
-                padding: "5px 12px",
-                border: "1.5px solid rgba(182, 148, 85, 0.45)",
-                boxShadow: "0 6px 18px rgba(0, 56, 64, 0.10)",
+                background: "linear-gradient(135deg, #ffffff 0%, #fcf4e1 100%)",
+                borderRadius: "16px",
+                padding: "6px 16px",
+                border: "2px solid #b69455",
+                boxShadow: "0 0 0 3px rgba(182, 148, 85, 0.22), 0 8px 22px rgba(9, 75, 87, 0.14)",
               }}
               className="inline-flex items-center justify-center"
             >
@@ -935,10 +936,11 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
                 src="/img/add/inficare-logo.jpg"
                 alt="IN & INFICARE — Insure Ensure & Secure"
                 style={{
-                  height: "40px",
+                  height: "46px",
                   width: "auto",
                   objectFit: "contain",
                   display: "block",
+                  mixBlendMode: "multiply",
                 }}
               />
             </div>
