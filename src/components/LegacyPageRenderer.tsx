@@ -1107,7 +1107,7 @@ export default function LegacyPageRenderer({ slug, initialData }: LegacyPageRend
             >
               <img
                 src="/img/add/inficare-logo.jpg"
-                alt="IN & INFI Care — Insure Ensure & Secure"
+                alt="IN & INFICARE — Insure Ensure & Secure"
                 style={{
                   height: "54px",
                   width: "auto",

@@ -30,7 +30,7 @@ const HEADING_MAP: Record<string, InsuranceHeadingParts> = {
   term: { line1: "Term Insurance Advisor in India" },
   life: { line1: "Life Insurance Advisor in India" },
   travel: { line1: "Travel Insurance Advisor in India & Across Globe" },
-  factory: { line1: "Factory Insurance Consultant in India" },
+  factory: { line1: "Factory Insurance Advisor in India" },
   property: { line1: "Property Insurance Advisor in India" },
   general: { line1: "General Insurance Advisor in India" },
   "general-insurance": { line1: "General Insurance Advisor in India" },
