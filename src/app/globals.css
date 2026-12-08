@@ -3465,6 +3465,8 @@ html {
 
 .sks-pill-badge {
   display: inline-flex;
+  width: fit-content;
+  align-self: flex-start;
   align-items: center;
   gap: 6px;
   padding: 6px 14px;
@@ -3537,6 +3539,7 @@ html {
   display: block;
   width: 100%;
   height: auto;
+  max-height: 440px;
   object-fit: contain;
 }
 
