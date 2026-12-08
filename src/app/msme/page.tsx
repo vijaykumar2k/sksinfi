@@ -286,7 +286,7 @@ export default function MsmePage() {
 
   return (
     <div
-      className="msme-page min-h-screen flex flex-col bg-[#fcfcfa] text-[#333333] overflow-x-clip"
+      className="msme-page min-h-screen flex flex-col bg-white text-[#333333] overflow-x-clip"
       style={{ overflowX: "clip" }}
       suppressHydrationWarning
     >
@@ -848,7 +848,7 @@ export default function MsmePage() {
         </section>
 
         {/* ================= 1. 6 CORE MSME SERVICES ================= */}
-        <section id="growth-solutions" style={{ padding: "80px 0" }} className="bg-[#f9f8f5]">
+        <section id="growth-solutions" style={{ padding: "80px 0" }} className="bg-[#fcfdfd] border-t border-b border-[#eef2f6]">
           <div style={{ maxWidth: "1240px", width: "100%", margin: "0 auto", padding: "0 20px" }}>
             {/* Section Header */}
             <div className="max-w-3xl mx-auto text-center" style={{ marginBottom: "36px" }}>
@@ -1209,7 +1209,7 @@ export default function MsmePage() {
               {/* Tab Content Card: 28px internal padding */}
               <div
                 style={{
-                  backgroundColor: "#fcfcfa",
+                  backgroundColor: "#ffffff",
                   borderRadius: "24px",
                   padding: "28px",
                   border: "1px solid #e5e7eb",
@@ -1705,7 +1705,7 @@ export default function MsmePage() {
                 maxWidth: "960px",
                 width: "100%",
                 margin: "0 auto",
-                backgroundColor: "#f9f8f5",
+                backgroundColor: "#fcfdfd",
                 borderRadius: "24px",
                 padding: "36px",
                 border: "1px solid #e5e7eb",
@@ -1908,7 +1908,7 @@ export default function MsmePage() {
         </section>
 
         {/* ================= 5. FREQUENTLY ASKED QUESTIONS ================= */}
-        <section style={{ padding: "80px 0" }} className="bg-[#f9f8f5] border-t border-gray-200">
+        <section style={{ padding: "80px 0" }} className="bg-[#fcfdfd] border-t border-[#eef2f6]">
           <div style={{ maxWidth: "1240px", width: "100%", margin: "0 auto", padding: "0 20px" }}>
             {/* Section Header */}
             <div className="max-w-3xl mx-auto text-center" style={{ marginBottom: "28px" }}>

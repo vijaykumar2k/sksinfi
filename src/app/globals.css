@@ -3452,9 +3452,9 @@ html {
 
 .sks-page-sec-cream {
   padding: clamp(2.5rem, 4vw, 3.75rem) 0;
-  background-color: #faf8f4;
-  border-top: 1px solid rgba(182, 148, 85, 0.2);
-  border-bottom: 1px solid rgba(182, 148, 85, 0.2);
+  background-color: #fcfdfd;
+  border-top: 1px solid #eef2f6;
+  border-bottom: 1px solid #eef2f6;
 }
 
 .sks-container {

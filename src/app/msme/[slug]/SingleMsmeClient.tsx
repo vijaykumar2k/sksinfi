@@ -996,7 +996,7 @@ export default function SingleMsmeClient({ page }: SingleMsmeClientProps) {
   const otherPages = Object.values(MSME_PAGES_DATA).filter((p) => p.slug !== page.slug);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#fdfdfb] text-[#2d3748]">
+    <div className="min-h-screen flex flex-col bg-white text-[#2d3748]">
       <Navbar
         onOpenEnquiry={(category, product) => {
           setModalCategory(category || "MSME");
@@ -1147,7 +1147,7 @@ export default function SingleMsmeClient({ page }: SingleMsmeClientProps) {
       </section>
 
       {/* DETAILED OFFERINGS GRID */}
-      <section className="py-16 sm:py-20 bg-[#f9f8f5] border-t border-b border-[#ece8df]">
+      <section className="py-16 sm:py-20 bg-[#fcfdfd] border-t border-b border-[#eef2f6]">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-14">
             <span className="text-[#b69455] text-xs sm:text-sm font-bold uppercase tracking-wider block mb-2">
@@ -1296,7 +1296,7 @@ export default function SingleMsmeClient({ page }: SingleMsmeClientProps) {
       </section>
 
       {/* LEAD CONSULTATION FORM SECTION */}
-      <section id="consultation-form" className="py-16 sm:py-20 bg-[#f9f8f5]">
+      <section id="consultation-form" className="py-16 sm:py-20 bg-[#fcfdfd] border-t border-[#eef2f6]">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-white rounded-3xl border border-gray-200 shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
             {/* Left side: Pitch */}
@@ -1533,7 +1533,7 @@ export default function SingleMsmeClient({ page }: SingleMsmeClientProps) {
       </section>
 
       {/* CROSS-NAVIGATION TO OTHER MSME SERVICES */}
-      <section className="py-16 sm:py-20 bg-[#faf8f5] border-t border-[#ede7dc]">
+      <section className="py-16 sm:py-20 bg-[#fcfdfd] border-t border-[#eef2f6]">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
             <div>

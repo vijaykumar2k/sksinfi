@@ -118,7 +118,7 @@ function BlogsContent() {
           <meta name="robots" content="noindex, follow" />
         </head>
       )}
-      <div className="min-h-screen flex flex-col bg-[#fdfbf7] text-[#333333]">
+      <div className="min-h-screen flex flex-col bg-white text-[#333333]">
         <Navbar
           onOpenEnquiry={(cat) => {
             setModalCategory(cat);
