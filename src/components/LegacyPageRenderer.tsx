@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import EnquiryModal from "@/components/EnquiryModal";
 import SIPCalculator from "@/components/SIPCalculator";
 import { submitLoanEnquiry, submitPartnerEnquiry, submitContactEnquiry } from "@/lib/supabase";
-import { getInsuranceHeading, isInsuranceSegmentPath } from "@/lib/insuranceSegments";
+import { isInsuranceSegmentPath } from "@/lib/insuranceSegments";
 
 interface LegacyPageRendererProps {
   slug: string;
@@ -70,7 +70,6 @@ export default function LegacyPageRenderer({ slug, initialData }: LegacyPageRend
   const cleanHtml = sanitizeAndBalanceHtml(rawHtml);
   const jsonLd = initialData?.jsonLd || [];
   const isInsuranceSegmentPage = isInsuranceSegmentPath(slug);
-  const insuranceHeading = getInsuranceHeading(slug);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -1094,15 +1093,9 @@ export default function LegacyPageRenderer({ slug, initialData }: LegacyPageRend
           }}
         />
         {isInsuranceSegmentPage ? (
-          <div
-            className="w-full"
-            style={{
-              backgroundColor: "#ffffff",
-              borderBottom: "1px solid rgba(182, 148, 85, 0.14)",
-            }}
-          >
+          <div className="w-full" style={{ backgroundColor: "#ffffff" }}>
             <div
-              className="mx-auto px-3 px-sm-4 py-3 d-flex flex-column flex-md-row align-items-start align-items-md-center gap-3 gap-md-4"
+              className="mx-auto px-3 px-sm-4 pt-3 pb-0 d-flex align-items-center justify-content-start"
               style={{ maxWidth: "1200px" }}
             >
               <img
@@ -1116,19 +1109,6 @@ export default function LegacyPageRenderer({ slug, initialData }: LegacyPageRend
                   flexShrink: 0,
                 }}
               />
-              {insuranceHeading ? (
-                <div
-                  className="sks-hero-title mb-0"
-                  style={{ fontSize: "clamp(22px, 2.15vw, 30px)", lineHeight: 1.22 }}
-                >
-                  {insuranceHeading.line1}
-                  {insuranceHeading.line2 ? (
-                    <>
-                      <br className="d-none d-lg-inline" /> {insuranceHeading.line2}
-                    </>
-                  ) : null}
-                </div>
-              ) : null}
             </div>
           </div>
         ) : null}
