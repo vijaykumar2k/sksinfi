@@ -19,10 +19,12 @@ import {
   TrendingUp,
   ShieldCheck,
   FileCheck2,
-  PhoneCall
+  PhoneCall,
+  Home
 } from "lucide-react";
 
 const DRAWER_ICONS: Record<string, React.ReactNode> = {
+  "HOME": <Home className="w-4 h-4" />,
   "ABOUT US": <Info className="w-4 h-4" />,
   "MSME": <Briefcase className="w-4 h-4" />,
   "NRI DESK": <Globe className="w-4 h-4" />,
@@ -51,6 +53,10 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
+  {
+    label: "HOME",
+    href: "/"
+  },
   {
     label: "ABOUT US",
     href: "/about"
@@ -587,7 +593,7 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
                     objectFit: "contain",
                     transition: "height 0.25s ease"
                   }}
-                  className="block max-w-[135px] sm:max-w-[165px] xl:max-w-[185px]"
+                  className="block max-w-[125px] sm:max-w-[145px] xl:max-w-[125px] 2xl:max-w-[165px]"
                 />
               </a>
               {/* Vertical gold divider after logo (Desktop xl only) */}
@@ -595,17 +601,15 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
                 style={{
                   width: "1.5px",
                   height: "24px",
-                  backgroundColor: "#b7832f",
-                  marginLeft: "12px",
-                  marginRight: "12px"
+                  backgroundColor: "#b7832f"
                 }}
-                className="hidden xl:block shrink-0"
+                className="hidden xl:block shrink-0 mx-2 2xl:mx-3"
               />
             </div>
 
             {/* Desktop Navigation Links (Evenly distributed with generous spacing) */}
             <nav
-              className="sks-desktop-nav hidden xl:flex items-center justify-between flex-1 gap-2 xl:gap-2.5 2xl:gap-4 flex-nowrap pl-2"
+              className="sks-desktop-nav hidden xl:flex items-center justify-between flex-1 gap-1.5 xl:gap-1.5 2xl:gap-3 flex-nowrap pl-1"
               style={{
                 alignItems: "center",
                 flexWrap: "nowrap"
