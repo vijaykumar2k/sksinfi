@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import LegacyPageRenderer from "@/components/LegacyPageRenderer";
 import pagesDataRaw from "@/data/pagesContent.json";
 import { resolveBlogPost } from "@/lib/blogsResolver";
+import { isInsuranceSegmentPath } from "@/lib/insuranceSegments";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -79,8 +80,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         .filter(Boolean)
     : undefined;
 
+  const isInsurance = isInsuranceSegmentPath(cleanSlug);
+
   return {
-    title,
+    title: isInsurance ? { absolute: title } : title,
     description,
     keywords: keywordsList,
     alternates: {
@@ -90,7 +93,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: page.ogTitle || title,
       description: page.ogDescription || description,
       url: canonicalUrl,
-      siteName: "SKS INFI",
+      siteName: isInsurance ? "IN & INFICARE" : "SKS INFI",
       locale: "en_US",
       type: "website",
       images: [
