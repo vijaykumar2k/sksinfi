@@ -281,13 +281,15 @@ export default function EnquiryModal({
           <div className="min-w-0">
             <div className="enquiry-modal-badge">
               <Sparkles size={11} className="text-[#e9c787] shrink-0" />
-              <span>SKS INFI Fast-Track Desk</span>
+              <span>{category === "Insurance" ? "IN & INFICARE Advisory Desk" : "SKS INFI Fast-Track Desk"}</span>
             </div>
             <h3 id="enquiry-modal-title">
               Get Free Instant Eligibility & Quote
             </h3>
             <p className="enquiry-modal-subtitle">
-              Personalised bank quotes &amp; rate comparison within 30 minutes.
+              {category === "Insurance"
+                ? "Personalised insurance plan comparison & claim support within 30 minutes."
+                : "Personalised bank quotes & rate comparison within 30 minutes."}
             </p>
           </div>
           <button
@@ -311,7 +313,10 @@ export default function EnquiryModal({
                 Application Received Successfully!
               </h4>
               <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-                Thank you, <strong>{submittedInfo.name || "Valued Client"}</strong>. Our senior loan &amp; investment advisor will contact you on <strong>{submittedInfo.phone}</strong> within 30 minutes with tailored bank rates.
+                Thank you, <strong>{submittedInfo.name || "Valued Client"}</strong>. Our senior{" "}
+                {category === "Insurance" ? "IN & INFICARE insurance advisor" : "loan & investment advisor"}{" "}
+                will contact you on <strong>{submittedInfo.phone}</strong> within 30 minutes{" "}
+                {category === "Insurance" ? "with personalised plan options." : "with tailored bank rates."}
               </p>
               <div className="pt-2">
                 <button

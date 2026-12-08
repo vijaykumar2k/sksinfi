@@ -74,6 +74,13 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
     title: isInsurance ? { absolute: title } : title,
     description,
     keywords: keywordsList,
+    ...(isInsurance
+      ? {
+          authors: [{ name: "IN & INFICARE", url: "https://www.sksinfi.com" }],
+          creator: "IN & INFICARE",
+          publisher: "IN & INFICARE",
+        }
+      : {}),
     alternates: {
       canonical: canonicalUrl
     },
