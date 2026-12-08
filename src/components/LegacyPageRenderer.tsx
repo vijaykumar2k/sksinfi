@@ -6,7 +6,6 @@ import Footer from "@/components/Footer";
 import EnquiryModal from "@/components/EnquiryModal";
 import SIPCalculator from "@/components/SIPCalculator";
 import { submitLoanEnquiry, submitPartnerEnquiry, submitContactEnquiry } from "@/lib/supabase";
-import { isInsuranceSegmentPath } from "@/lib/insuranceSegments";
 
 interface LegacyPageRendererProps {
   slug: string;
@@ -69,7 +68,6 @@ export default function LegacyPageRenderer({ slug, initialData }: LegacyPageRend
   const rawHtml = initialData?.html || "";
   const cleanHtml = sanitizeAndBalanceHtml(rawHtml);
   const jsonLd = initialData?.jsonLd || [];
-  const isInsuranceSegmentPage = isInsuranceSegmentPath(slug);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -1092,26 +1090,6 @@ export default function LegacyPageRenderer({ slug, initialData }: LegacyPageRend
             setModalOpen(true);
           }}
         />
-        {isInsuranceSegmentPage ? (
-          <div className="w-full" style={{ backgroundColor: "#ffffff" }}>
-            <div
-              className="mx-auto px-3 px-sm-4 pt-3 pb-0 d-flex align-items-center justify-content-start"
-              style={{ maxWidth: "1200px" }}
-            >
-              <img
-                src="/img/add/inficare-logo.jpg"
-                alt="IN & INFICARE — Insure Ensure & Secure"
-                style={{
-                  height: "54px",
-                  width: "auto",
-                  objectFit: "contain",
-                  display: "block",
-                  flexShrink: 0,
-                }}
-              />
-            </div>
-          </div>
-        ) : null}
         {slug === "calculate_sip" || slug === "calculate_sip.php" ? (
           <main className="flex-1 max-w-[1240px] mx-auto px-4 sm:px-6 py-12 w-full">
             <SIPCalculator

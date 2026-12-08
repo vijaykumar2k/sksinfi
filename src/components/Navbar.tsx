@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { isInsuranceSegmentPath } from "@/lib/insuranceSegments";
 import {
   ChevronDown,
   ChevronRight,
@@ -182,6 +183,7 @@ const NAV_ITEMS: NavItem[] = [
 
 export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
   const pathname = usePathname();
+  const isInsurancePage = isInsuranceSegmentPath(pathname);
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
@@ -532,6 +534,13 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
         className="w-full font-sans transition-all duration-200"
       >
         <div
+          style={{
+            maxWidth: isInsurancePage ? "1360px" : "1220px",
+            transition: "max-width 0.25s ease"
+          }}
+          className="w-full mx-auto flex items-center justify-center gap-2.5 xl:gap-3"
+        >
+        <div
           id="sks-navbar-oval-container"
           style={{
             maxWidth: "1220px",
@@ -544,7 +553,7 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
             padding: isScrolled ? "0 22px 0 24px" : "0 26px 0 28px",
             transition: "all 0.25s ease"
           }}
-          className="w-full mx-auto"
+          className="flex-1 min-w-0 w-full"
         >
           <div
             style={{
@@ -881,6 +890,60 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
             </div>
           </div>
         </div>
+        {isInsurancePage ? (
+          <div
+            style={{
+              height: isScrolled ? "54px" : "60px",
+              backgroundColor: "#ffffff",
+              borderRadius: "18px",
+              padding: isScrolled ? "5px 12px" : "6px 14px",
+              border: "1.5px solid rgba(182, 148, 85, 0.48)",
+              boxShadow: isScrolled
+                ? "0 12px 35px rgba(0, 56, 64, 0.16), 0 3px 8px rgba(0, 0, 0, 0.05)"
+                : "0 8px 28px rgba(0, 56, 64, 0.11), 0 2px 6px rgba(0, 0, 0, 0.03)",
+              transition: "all 0.25s ease",
+            }}
+            className="hidden xl:flex items-center justify-center shrink-0"
+          >
+            <img
+              src="/img/add/inficare-logo.jpg"
+              alt="IN & INFICARE — Insure Ensure & Secure"
+              style={{
+                height: isScrolled ? "40px" : "46px",
+                width: "auto",
+                objectFit: "contain",
+                display: "block",
+                transition: "height 0.25s ease",
+              }}
+            />
+          </div>
+        ) : null}
+        </div>
+        {isInsurancePage ? (
+          <div className="mt-2 flex xl:hidden justify-center">
+            <div
+              style={{
+                backgroundColor: "#ffffff",
+                borderRadius: "14px",
+                padding: "5px 12px",
+                border: "1.5px solid rgba(182, 148, 85, 0.45)",
+                boxShadow: "0 6px 18px rgba(0, 56, 64, 0.10)",
+              }}
+              className="inline-flex items-center justify-center"
+            >
+              <img
+                src="/img/add/inficare-logo.jpg"
+                alt="IN & INFICARE — Insure Ensure & Secure"
+                style={{
+                  height: "40px",
+                  width: "auto",
+                  objectFit: "contain",
+                  display: "block",
+                }}
+              />
+            </div>
+          </div>
+        ) : null}
 
         {/* ================= 3. MOBILE & TABLET SLIDE DRAWER ================= */}
         {mobileMenuOpen && (
