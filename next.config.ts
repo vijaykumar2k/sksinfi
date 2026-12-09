@@ -45,9 +45,59 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/sitemap.html",
-        destination: "/sitemap",
-        permanent: true,
+        source: "/sitemap",
+        destination: "/sitemap.html",
+        statusCode: 301,
+      },
+      {
+        source: "/sitemap.html.php",
+        destination: "/sitemap.html",
+        statusCode: 301,
+      },
+      {
+        source: "/sitemap.html/.php",
+        destination: "/sitemap.html",
+        statusCode: 301,
+      },
+      {
+        source: "/statutory",
+        destination: "/statutory-compliances",
+        statusCode: 301,
+      },
+      {
+        source: "/statutory-compliance",
+        destination: "/statutory-compliances",
+        statusCode: 301,
+      },
+      {
+        source: "/insolvencyaudit",
+        destination: "/insolvency-audit",
+        statusCode: 301,
+      },
+      {
+        source: "/insolvency-auditing",
+        destination: "/insolvency-audit",
+        statusCode: 301,
+      },
+      {
+        source: "/insolvency-compliance",
+        destination: "/insolvency-compliances",
+        statusCode: 301,
+      },
+      {
+        source: "/company-setup",
+        destination: "/firm-company-setup",
+        statusCode: 301,
+      },
+      {
+        source: "/firm-and-company-setup",
+        destination: "/firm-company-setup",
+        statusCode: 301,
+      },
+      {
+        source: "/workmen_insurance",
+        destination: "/workmen-insurance",
+        statusCode: 301,
       },
       {
         source: "/sksinfin",
@@ -61,6 +111,16 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/index.php",
+        destination: "/",
+        statusCode: 301,
+      },
+      {
+        source: "/index.htm",
+        destination: "/",
+        statusCode: 301,
+      },
+      {
+        source: "/index.html",
         destination: "/",
         statusCode: 301,
       },

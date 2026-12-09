@@ -288,7 +288,9 @@ export const authenticFooterHtml = `<style>
       <span style="color: rgba(255,255,255,0.2);">|</span>
       <a href="/blogs" class="footer-bottom-link">Financial Blogs</a>
       <span style="color: rgba(255,255,255,0.2);">|</span>
-      <a href="/sitemap.xml" target="_blank" class="footer-bottom-link">Sitemap</a>
+      <a href="/sitemap.html" class="footer-bottom-link">HTML Sitemap</a>
+      <span style="color: rgba(255,255,255,0.2);">|</span>
+      <a href="/sitemap.xml" target="_blank" class="footer-bottom-link">XML Sitemap</a>
       <span style="color: rgba(255,255,255,0.2);">|</span>
       <a href="https://www.google.com/search?sca_esv=1a73dd2439b22e8b&amp;sxsrf=AKL5yDiSx1k2AP034JvjVFlEc5Iyhmba6w:1794722001009&amp;q=sks+infi+jaipur+reviews&amp;si=AE1YtOqu-FqC0k5URYML-DLmSNmCJ-h2DaZ4dTodKoIRJsEpjBWvGqnoNtedPtCb_y7nS3P4DsU_xiwXD9O5EXjjjAfIMUqYKiiVQqmgDAL-KEU_TdPG30XDoYTqjp08l9pmilsE30YX&amp;sa=X&amp;ved=2ahUKEwi6rty6pImYAxWibWwGHUAuCoQQyNoBKAB6BAg1EAA&amp;ictx=1&amp;biw=1920&amp;bih=957&amp;dpr=1" target="_blank" rel="noopener noreferrer" class="footer-bottom-link">Google Reviews</a>
     </div>

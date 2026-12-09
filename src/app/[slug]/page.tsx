@@ -67,7 +67,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     "SKS INFI provides expert financial planning, investment, loan and insurance services as a trusted Financial Consultant in Jaipur. Contact us today for guidance.";
   let canonicalUrl = (page.canonical || `https://www.sksinfi.com/${cleanSlug}`).trim();
   if (isSitemap) {
-    canonicalUrl = "https://www.sksinfi.com/sitemap";
+    canonicalUrl = "https://www.sksinfi.com/sitemap.html";
   } else if (canonicalUrl.endsWith(".php")) {
     canonicalUrl = canonicalUrl.replace(/\.php$/, "");
   }
@@ -116,26 +116,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: page.twitterDescription || description,
       images: [page.twitterImage || ogImg]
     },
-    robots: isSitemap
-      ? {
-          index: false,
-          follow: true,
-          googleBot: {
-            index: false,
-            follow: true
-          }
-        }
-      : {
-          index: true,
-          follow: true,
-          googleBot: {
-            index: true,
-            follow: true,
-            "max-image-preview": "large",
-            "max-snippet": -1,
-            "max-video-preview": -1
-          }
-        }
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1
+      }
+    }
   };
 }
 
@@ -163,13 +154,13 @@ export default async function DynamicLegacyPage({ params }: PageProps) {
   if (cleanSlug === "contact" || cleanSlug === "contactus" || cleanSlug === "contact-us") {
     redirect("/contact");
   }
-  if (cleanSlug === "sitemap.html") {
-    redirect("/sitemap");
-  }
   if (cleanSlug === "sitemap") {
-    const sitemapPage = pagesData["sitemap"] || pagesData["sitemap.html"];
+    redirect("/sitemap.html");
+  }
+  if (cleanSlug === "sitemap.html") {
+    const sitemapPage = pagesData["sitemap.html"] || pagesData["sitemap"];
     if (sitemapPage) {
-      return <LegacyPageRenderer slug="sitemap" initialData={sitemapPage} />;
+      return <LegacyPageRenderer slug="sitemap.html" initialData={sitemapPage} />;
     }
   }
 
