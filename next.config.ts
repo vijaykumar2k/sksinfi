@@ -62,7 +62,17 @@ const nextConfig: NextConfig = {
       {
         source: "/index.php",
         destination: "/",
-        permanent: true,
+        statusCode: 301,
+      },
+      {
+        source: "/loan.php",
+        destination: "/loan",
+        statusCode: 301,
+      },
+      {
+        source: "/commercial_vehicle.php",
+        destination: "/commercial-vehicle",
+        statusCode: 301,
       },
       {
         source: "/about.php",
