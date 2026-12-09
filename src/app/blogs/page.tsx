@@ -350,7 +350,7 @@ function BlogsContent() {
 
                         {/* Key Insight: Visually distinct, subtle, brand color, comfortable spacing */}
                         {featuredPost.takeaways && featuredPost.takeaways.length > 0 && (
-                          <div className="mt-3.5 sm:mt-4 bg-[#fbf9f4] border-l-[3px] border-[#b69455] rounded-r-lg px-3.5 py-2.5 sm:px-4 sm:py-3">
+                          <div className="mt-3.5 sm:mt-4 bg-[#f7f3eb] border-l-[3px] border-[#b69455] rounded-r-lg px-3.5 py-2.5 sm:px-4 sm:py-3">
                             <p className="text-xs sm:text-sm text-gray-700 leading-relaxed m-0">
                               <strong className="text-[#094b57] font-bold">Key Insight: </strong>
                               {featuredPost.takeaways[0]}

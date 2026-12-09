@@ -207,7 +207,7 @@ export default function SingleBlogClient({ post: initialPost, slug, relatedPosts
 
   if (!post) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#f8fafc] text-[#333333]">
+      <div className="min-h-screen flex flex-col bg-[#fcfdfd] text-[#333333]">
         <Navbar onOpenEnquiry={() => setModalOpen(true)} />
         <main className="flex-1 py-16 px-4">
           <div className="max-w-2xl mx-auto text-center bg-white border border-slate-200 rounded-3xl p-8 sm:p-12 shadow-sm mb-12">
@@ -463,7 +463,7 @@ export default function SingleBlogClient({ post: initialPost, slug, relatedPosts
               <div className="max-w-4xl mx-auto">
                 {/* Executive Summary & Key Takeaways Card */}
                 {post.takeaways && post.takeaways.length > 0 && (
-                  <div className="bg-[#faf1e0]/85 border-l-4 border-[#b69455] p-6 md:p-8 rounded-r-[20px] mb-10 shadow-xs">
+                  <div className="bg-[#f7f3eb] border-l-4 border-[#b69455] p-6 md:p-8 rounded-r-[20px] mb-10 shadow-xs">
                     <h3
                       style={{ textTransform: "none", color: "#094b57" }}
                       className="text-base md:text-lg font-bold mb-4 flex items-center gap-2.5"
@@ -587,7 +587,7 @@ export default function SingleBlogClient({ post: initialPost, slug, relatedPosts
 
           {/* ================= RELATED ARTICLES ================= */}
           {relatedPosts.length > 0 && (
-            <section className="py-16 bg-[#faf1e0]/40 border-t border-gray-200 mt-12">
+            <section className="py-16 bg-[#fcfdfd] border-t border-gray-200 mt-12">
               <div className="container mx-auto px-4">
                 <div className="max-w-6xl mx-auto">
                   <div className="flex items-center justify-between mb-8">

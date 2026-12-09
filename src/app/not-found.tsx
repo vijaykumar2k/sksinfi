@@ -11,7 +11,7 @@ export default function NotFound() {
   const [modalOpen, setModalOpen] = useState(false);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f8fafc] text-[#333333]">
+    <div className="min-h-screen flex flex-col bg-[#fcfdfd] text-[#333333]">
       <Navbar onOpenEnquiry={() => setModalOpen(true)} />
 
       <main className="flex-1 flex items-center justify-center py-20 px-4">
@@ -74,7 +74,7 @@ export default function NotFound() {
               onClick={() => setModalOpen(true)}
               className="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-[#b69455] hover:bg-amber-50/40 transition group text-left bg-white cursor-pointer"
             >
-              <div className="w-9 h-9 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">
+              <div className="w-9 h-9 rounded-lg bg-[#094b57]/10 text-[#094b57] flex items-center justify-center group-hover:bg-[#094b57] group-hover:text-white transition">
                 <PhoneCall className="w-4 h-4" />
               </div>
               <div>
