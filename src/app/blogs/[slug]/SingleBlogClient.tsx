@@ -13,7 +13,6 @@ import {
   ArrowRight,
   Share2,
   CheckCircle2,
-  Copy,
   Check,
   PhoneCall,
   Mail,
@@ -50,7 +49,6 @@ export default function SingleBlogClient({ post: initialPost, slug, relatedPosts
   const [loading, setLoading] = useState<boolean>(!initialPost);
   const [modalOpen, setModalOpen] = useState(false);
   const [modalCategory, setModalCategory] = useState<string | undefined>(initialPost?.category || "Loans");
-  const [copied, setCopied] = useState(false);
   const [readingProgress, setReadingProgress] = useState(0);
   const [isDeleted, setIsDeleted] = useState(false);
   const articleRef = useRef<HTMLDivElement>(null);
@@ -154,14 +152,6 @@ export default function SingleBlogClient({ post: initialPost, slug, relatedPosts
     window.addEventListener("scroll", updateProgress, { passive: true });
     return () => window.removeEventListener("scroll", updateProgress);
   }, []);
-
-  const handleCopyLink = () => {
-    if (typeof window !== "undefined") {
-      navigator.clipboard.writeText(window.location.href);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    }
-  };
 
   if (loading) {
     return (
@@ -413,29 +403,6 @@ export default function SingleBlogClient({ post: initialPost, slug, relatedPosts
                     >
                       <i className="fab fa-x-twitter text-sm"></i>
                     </a>
-                    <button
-                      onClick={handleCopyLink}
-                      style={{
-                        width: "32px",
-                        height: "32px",
-                        borderRadius: "50%",
-                        backgroundColor: "rgba(255,255,255,0.1)",
-                        color: "rgba(255,255,255,0.8)",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        border: "1px solid rgba(255,255,255,0.2)",
-                        cursor: "pointer"
-                      }}
-                      className="hover:bg-white/20 transition"
-                      title="Copy Blog Link"
-                    >
-                      {copied ? (
-                        <Check className="w-3.5 h-3.5 text-emerald-300" />
-                      ) : (
-                        <Copy className="w-3.5 h-3.5" />
-                      )}
-                    </button>
                   </div>
                 </div>
               </div>
