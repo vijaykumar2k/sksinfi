@@ -196,16 +196,18 @@ export default function Navbar({ onOpenEnquiry }: NavbarProps = {}) {
   const [mobileExpanded, setMobileExpanded] = useState<Record<string, boolean>>({});
 
   const dropdownTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const scrolledRef = useRef(false);
 
-  // Detect scroll for subtle elevation shadow
+  // Detect scroll for subtle elevation shadow without redundant re-renders
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 25) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
+      const next = window.scrollY > 25;
+      if (next !== scrolledRef.current) {
+        scrolledRef.current = next;
+        setIsScrolled(next);
       }
     };
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);

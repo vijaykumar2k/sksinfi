@@ -30,6 +30,31 @@ const pagesData = pagesDataRaw as Record<
   }
 >;
 
+const RESERVED_APP_ROUTES = new Set([
+  "index",
+  "about",
+  "admin",
+  "api",
+  "blog",
+  "blogs",
+  "calculator",
+  "careers",
+  "contact",
+  "msme",
+  "partner",
+  "partner-with-us",
+  "services",
+  "sksinfin",
+  "sitemap",
+  "sitemap.html",
+]);
+
+export function generateStaticParams() {
+  return Object.keys(pagesData)
+    .filter((key) => !RESERVED_APP_ROUTES.has(key.toLowerCase()))
+    .map((slug) => ({ slug }));
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const cleanSlug = slug.replace(/\.php$/, "");

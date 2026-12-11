@@ -57,6 +57,21 @@ function sanitizeAndBalanceHtml(html: string): string {
   if (openDivs > 0) {
     result += "</div>".repeat(openDivs);
   }
+
+  // Lazy-load and async-decode below-the-fold images to accelerate initial render
+  let imgIndex = 0;
+  result = result.replace(/<img\b([^>]*)>/gi, (_full, attrs: string) => {
+    imgIndex++;
+    let nextAttrs = attrs;
+    if (!/\bdecoding\s*=/i.test(nextAttrs)) {
+      nextAttrs += ' decoding="async"';
+    }
+    if (imgIndex > 1 && !/\bloading\s*=/i.test(nextAttrs)) {
+      nextAttrs += ' loading="lazy"';
+    }
+    return `<img${nextAttrs}>`;
+  });
+
   return result;
 }
 
@@ -541,6 +556,19 @@ export default function LegacyPageRenderer({ slug, initialData }: LegacyPageRend
       interestRate.value = interestRateInput.value = "10.5";
       loanTenure.value = loanTenureInput.value = "20";
       calculateEMI();
+
+      // Load Chart.js lazily only on pages that actually render #emiChart
+      if (emiChartCanvas && !(window as any).Chart) {
+        const existingScript = document.querySelector('script[data-sks-chartjs="true"]');
+        if (!existingScript) {
+          const chartScript = document.createElement("script");
+          chartScript.src = "https://cdn.jsdelivr.net/npm/chart.js";
+          chartScript.async = true;
+          chartScript.dataset.sksChartjs = "true";
+          chartScript.onload = () => calculateEMI();
+          document.body.appendChild(chartScript);
+        }
+      }
     }
 
     // 2. Initialize Loan Eligibility Calculator if present
