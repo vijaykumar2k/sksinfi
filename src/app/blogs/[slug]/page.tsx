@@ -1,12 +1,15 @@
 import React from "react";
 import type { Metadata } from "next";
-import { BLOGS_DATA, BlogPost } from "@/data/blogsData";
+import { BLOGS_DATA } from "@/data/blogsData";
 import { resolveBlogPost, cleanBlogSlug, getAllCurrentBlogs } from "@/lib/blogsResolver";
 import SingleBlogClient from "./SingleBlogClient";
 
 export const dynamic = "force-dynamic";
 export const dynamicParams = true;
 export const revalidate = 0;
+
+const SITE_URL = "https://www.sksinfi.com";
+const FALLBACK_IMAGE = `${SITE_URL}/images/homeloan.avif`;
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -18,10 +21,64 @@ export async function generateStaticParams() {
   }));
 }
 
+function toAbsoluteImageUrl(src?: string): string {
+  if (!src || src.startsWith("data:")) return FALLBACK_IMAGE;
+  if (src.startsWith("http://") || src.startsWith("https://")) return src;
+  return `${SITE_URL}${src.startsWith("/") ? "" : "/"}${src}`;
+}
+
+function toIsoDate(dateStr?: string): string {
+  if (dateStr) {
+    const trimmed = dateStr.trim();
+    if (/^\d{4}-\d{2}-\d{2}/.test(trimmed)) {
+      const parsed = new Date(trimmed);
+      if (!isNaN(parsed.getTime())) return parsed.toISOString();
+    }
+    const parsed = new Date(trimmed);
+    if (!isNaN(parsed.getTime())) return parsed.toISOString();
+  }
+  return new Date().toISOString();
+}
+
+function countWords(html: string): number {
+  const text = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  return text ? text.split(" ").length : 0;
+}
+
+function extractContentImages(
+  html: string,
+  primaryUrl: string,
+  fallbackCaption: string
+): Array<{ url: string; caption: string }> {
+  const seen = new Set<string>([primaryUrl]);
+  const images: Array<{ url: string; caption: string }> = [];
+  const imgRegex = /<img\b([^>]*)>/gi;
+  let match: RegExpExecArray | null;
+
+  while ((match = imgRegex.exec(html)) !== null) {
+    const attrs = match[1];
+    const srcMatch = attrs.match(/\bsrc\s*=\s*["']([^"']+)["']/i);
+    if (!srcMatch) continue;
+    const rawSrc = srcMatch[1].trim();
+    if (!rawSrc || rawSrc.startsWith("data:")) continue;
+    const absUrl = toAbsoluteImageUrl(rawSrc);
+    if (seen.has(absUrl)) continue;
+    seen.add(absUrl);
+    const altMatch = attrs.match(/\balt\s*=\s*["']([^"']*)["']/i);
+    images.push({
+      url: absUrl,
+      caption: (altMatch?.[1] || fallbackCaption).trim() || fallbackCaption,
+    });
+  }
+  return images;
+}
+
 function extractFaqItems(content: string): Array<{ question: string; answer: string }> {
   const faqItems: Array<{ question: string; answer: string }> = [];
   try {
-    const faqSectionMatch = content.match(/<h[23][^>]*>(?:Frequently Asked Questions|FAQ|FAQs)<\/h[23]>([\s\S]*)/i);
+    const faqSectionMatch = content.match(
+      /<h[23][^>]*>[^<]*(?:Frequently Asked Questions|FAQ|FAQs)[^<]*<\/h[23]>([\s\S]*)/i
+    );
     if (!faqSectionMatch) return [];
 
     const sectionHtml = faqSectionMatch[1];
@@ -46,24 +103,40 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!post) {
     return {
       title: "Financial Article | SKS INFI",
-      description: "Read expert financial planning, loan advisory and investment insights from SKS INFI.",
+      description:
+        "Read expert financial planning, loan advisory and investment insights from SKS INFI.",
+      robots: {
+        index: false,
+        follow: false,
+      },
     };
   }
 
   const metaTitle = post.metaTitle?.trim() || `${post.title} | SKS INFI`;
   const metaDescription = post.metaDescription?.trim() || post.excerpt;
-  const canonicalUrl = `https://www.sksinfi.com/blogs/${post.slug}`;
-  const absoluteImageUrl = post.coverImage.startsWith("http")
-    ? post.coverImage
-    : post.coverImage.startsWith("data:")
-    ? "https://www.sksinfi.com/images/homeloan.avif"
-    : `https://www.sksinfi.com${post.coverImage.startsWith("/") ? "" : "/"}${post.coverImage}`;
+  const canonicalUrl = `${SITE_URL}/blogs/${post.slug}`;
+  const absoluteImageUrl = toAbsoluteImageUrl(post.coverImage);
+  const isoPublished = toIsoDate(post.publishedDate);
 
   return {
     title: metaTitle,
     description: metaDescription,
-    keywords: post.tags && post.tags.length > 0 ? post.tags : ["Financial Planning", "Advisory", "SKS INFI"],
+    keywords:
+      post.tags && post.tags.length > 0
+        ? post.tags
+        : ["Financial Planning", "Mutual Funds", "SIP", "SKS INFI"],
     authors: [{ name: post.author?.name || "SKS INFI" }],
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
+    },
     openGraph: {
       title: metaTitle,
       description: metaDescription,
@@ -71,7 +144,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       siteName: "SKS INFI",
       locale: "en_IN",
       type: "article",
-      publishedTime: post.publishedDate,
+      publishedTime: isoPublished,
+      modifiedTime: isoPublished,
+      section: post.category,
       authors: [post.author?.name || "SKS INFI"],
       tags: post.tags,
       images: [
@@ -106,61 +181,119 @@ export default async function SingleBlogPage({ params }: PageProps) {
 
   let jsonLd = null;
   if (post) {
-    const canonicalUrl = `https://www.sksinfi.com/blogs/${post.slug}`;
-    const absoluteImageUrl = post.coverImage.startsWith("http")
-      ? post.coverImage
-      : post.coverImage.startsWith("data:")
-      ? "https://www.sksinfi.com/images/homeloan.avif"
-      : `https://www.sksinfi.com${post.coverImage.startsWith("/") ? "" : "/"}${post.coverImage}`;
+    const canonicalUrl = `${SITE_URL}/blogs/${post.slug}`;
+    const metaTitle = post.metaTitle?.trim() || post.title;
+    const metaDescription = post.metaDescription?.trim() || post.excerpt;
+    const absoluteImageUrl = toAbsoluteImageUrl(post.coverImage);
+    const isoDate = toIsoDate(post.publishedDate);
+    const wordCount = countWords(post.content || "");
+    const inlineImages = extractContentImages(post.content || "", absoluteImageUrl, metaTitle);
 
-    const blogPostingSchema: any = {
-      "@type": "BlogPosting",
+    const primaryImageId = `${canonicalUrl}#primaryimage`;
+    const primaryImageSchema = {
+      "@type": "ImageObject",
+      "@id": primaryImageId,
+      inLanguage: "en-IN",
+      url: absoluteImageUrl,
+      contentUrl: absoluteImageUrl,
+      width: 1200,
+      height: 630,
+      caption: metaTitle,
+      representativeOfPage: true,
+    };
+
+    const inlineImageSchemas = inlineImages.map((img, idx) => ({
+      "@type": "ImageObject",
+      "@id": `${canonicalUrl}#image-${idx + 1}`,
+      inLanguage: "en-IN",
+      url: img.url,
+      contentUrl: img.url,
+      caption: img.caption,
+    }));
+
+    const breadcrumbId = `${canonicalUrl}#breadcrumb`;
+    const webPageId = `${canonicalUrl}#webpage`;
+
+    const webPageSchema = {
+      "@type": "WebPage",
+      "@id": webPageId,
+      url: canonicalUrl,
+      name: metaTitle,
+      description: metaDescription,
+      inLanguage: "en-IN",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      primaryImageOfPage: { "@id": primaryImageId },
+      image: { "@id": primaryImageId },
+      thumbnailUrl: absoluteImageUrl,
+      datePublished: isoDate,
+      dateModified: isoDate,
+      breadcrumb: { "@id": breadcrumbId },
+    };
+
+    const authorName = post.author?.name?.trim() || "SKS INFI";
+    const articleSchema: Record<string, unknown> = {
+      "@type": ["Article", "BlogPosting"],
       "@id": `${canonicalUrl}#article`,
-      headline: post.metaTitle || post.title,
-      description: post.metaDescription || post.excerpt,
-      image: absoluteImageUrl,
-      datePublished: post.publishedDate,
-      dateModified: post.publishedDate,
+      isPartOf: { "@id": webPageId },
+      headline: metaTitle,
+      name: post.title,
+      description: metaDescription,
+      image: [
+        { "@id": primaryImageId },
+        ...inlineImageSchemas.map((s) => ({ "@id": s["@id"] })),
+      ],
+      thumbnailUrl: absoluteImageUrl,
+      datePublished: isoDate,
+      dateModified: isoDate,
+      wordCount,
       articleSection: post.category,
       inLanguage: "en-IN",
-      author: {
-        "@type": "Organization",
-        name: "SKS INFI",
-        url: "https://www.sksinfi.com",
-      },
+      isAccessibleForFree: true,
+      author:
+        authorName === "SKS INFI"
+          ? {
+              "@type": "Organization",
+              name: "SKS INFI",
+              url: SITE_URL,
+            }
+          : {
+              "@type": "Person",
+              name: authorName,
+              ...(post.author?.role ? { jobTitle: post.author.role } : {}),
+              url: `${SITE_URL}/about`,
+            },
       publisher: {
         "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
         name: "SKS INFI",
-        url: "https://www.sksinfi.com",
+        url: SITE_URL,
         logo: {
           "@type": "ImageObject",
-          url: "https://www.sksinfi.com/images/skslogo.png",
+          url: `${SITE_URL}/images/skslogo.png`,
         },
       },
-      mainEntityOfPage: {
-        "@type": "WebPage",
-        "@id": canonicalUrl,
-      },
+      mainEntityOfPage: { "@id": webPageId },
     };
 
     if (post.tags && post.tags.length > 0) {
-      blogPostingSchema.keywords = post.tags.join(", ");
+      articleSchema.keywords = post.tags.join(", ");
     }
 
     const breadcrumbSchema = {
       "@type": "BreadcrumbList",
+      "@id": breadcrumbId,
       itemListElement: [
         {
           "@type": "ListItem",
           position: 1,
           name: "Home",
-          item: "https://www.sksinfi.com",
+          item: SITE_URL,
         },
         {
           "@type": "ListItem",
           position: 2,
           name: "Blogs",
-          item: "https://www.sksinfi.com/blogs",
+          item: `${SITE_URL}/blogs`,
         },
         {
           "@type": "ListItem",
@@ -176,6 +309,7 @@ export default async function SingleBlogPage({ params }: PageProps) {
       faqItems.length > 0
         ? {
             "@type": "FAQPage",
+            "@id": `${canonicalUrl}#faq`,
             mainEntity: faqItems.map((item) => ({
               "@type": "Question",
               name: item.question,
@@ -190,7 +324,10 @@ export default async function SingleBlogPage({ params }: PageProps) {
     jsonLd = {
       "@context": "https://schema.org",
       "@graph": [
-        blogPostingSchema,
+        webPageSchema,
+        primaryImageSchema,
+        ...inlineImageSchemas,
+        articleSchema,
         breadcrumbSchema,
         ...(faqSchema ? [faqSchema] : []),
       ],

@@ -12,6 +12,7 @@ Allow: /css/
 Allow: /js/
 Allow: /images/
 Allow: /img/
+Allow: /uploads/
 Allow: /ajax/
 
 # Protected/System folders
