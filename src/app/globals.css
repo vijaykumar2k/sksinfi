@@ -165,7 +165,7 @@ footer h1, footer h2, footer h3, footer h4, footer h5, footer h6 {
 [class*="from-[#06323a]"] p:not(.text-dark):not(.bg-white p):not(.card p),
 [class*="from-[#094b57]"] p:not(.text-dark):not(.bg-white p):not(.card p),
 [class*="from-[#06333c]"] p:not(.text-dark):not(.bg-white p):not(.card p),
-footer p:not(.txtnew) {
+footer p:not(.txtnew):not(.footer-heading) {
   color: rgba(255, 255, 255, 0.92);
 }
 
@@ -1338,6 +1338,7 @@ section.stock,
   color: #e9c787 !important;
 }
 
+#site-footer-wrapper footer .footer-heading,
 #site-footer-wrapper footer h6,
 #site-footer-wrapper footer h4,
 #site-footer-wrapper footer h5 {

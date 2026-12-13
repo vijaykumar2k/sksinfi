@@ -40,9 +40,12 @@ export const authenticFooterHtml = `<style>
   }
   .footer-heading {
     font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.4;
     letter-spacing: 0.75px;
     position: relative;
     padding-bottom: 9px;
+    margin-top: 0;
     margin-bottom: 15px;
     white-space: nowrap;
     color: #ffffff !important;
@@ -161,24 +164,24 @@ export const authenticFooterHtml = `<style>
         </div>
 
         <div class="office-box mb-3">
-          <h6 class="fw-bold text-white footer-heading mb-1 text-uppercase" style="font-size: 11.5px;">RAJASTHAN OFFICE</h6>
+          <p class="fw-bold text-white footer-heading mb-1 text-uppercase" style="font-size: 11.5px;">RAJASTHAN OFFICE</p>
           <p class="txtnew mb-0">520, 5th Floor<br>Sunny Trade Centre<br>New Aatish Market<br>Jaipur - 302020</p>
         </div>
 
         <div class="office-box mb-3">
-          <h6 class="fw-bold text-white footer-heading mb-1 text-uppercase" style="font-size: 11.5px;">DELHI OFFICE</h6>
+          <p class="fw-bold text-white footer-heading mb-1 text-uppercase" style="font-size: 11.5px;">DELHI OFFICE</p>
           <p class="txtnew mb-0">Surya Kiran Building<br>KG Marg, Connaught Place<br>New Delhi - 110001</p>
         </div>
 
         <div class="office-box">
-          <h6 class="fw-bold text-white footer-heading mb-1 text-uppercase" style="font-size: 11.5px;">GUJARAT OFFICE</h6>
+          <p class="fw-bold text-white footer-heading mb-1 text-uppercase" style="font-size: 11.5px;">GUJARAT OFFICE</p>
           <p class="txtnew mb-0">E-1006, Titanium City Centre<br>Near Sachin Tower<br>Anand Nagar Road<br>Ahmedabad - 380015</p>
         </div>
       </div>
 
       <!-- Column 2: LOAN -->
       <div>
-        <h6 class="fw-bold text-uppercase text-white footer-heading">LOAN</h6>
+        <p class="fw-bold text-uppercase text-white footer-heading">LOAN</p>
         <ul class="list-unstyled footer-service-list">
           <li><a href="/loan"><i class="fa fa-chevron-right"></i><span>SKS INFI Loan</span></a></li>
           <li><a href="/home_loan"><i class="fa fa-chevron-right"></i><span>Home Loan</span></a></li>
@@ -196,7 +199,7 @@ export const authenticFooterHtml = `<style>
 
       <!-- Column 3: MSME SOLUTIONS -->
       <div>
-        <h6 class="fw-bold text-uppercase text-white footer-heading">MSME SOLUTIONS</h6>
+        <p class="fw-bold text-uppercase text-white footer-heading">MSME SOLUTIONS</p>
         <ul class="list-unstyled footer-service-list">
           <li><a href="/msme/why-sks-infi"><i class="fa fa-chevron-right"></i><span>Why SKS INFI</span></a></li>
           <li><a href="/msme/subsidy-schemes"><i class="fa fa-chevron-right"></i><span>MSME Subsidy &amp; Incentive</span></a></li>
@@ -211,7 +214,7 @@ export const authenticFooterHtml = `<style>
 
       <!-- Column 4: REAL ESTATE -->
       <div>
-        <h6 class="fw-bold text-uppercase text-white footer-heading">REAL ESTATE</h6>
+        <p class="fw-bold text-uppercase text-white footer-heading">REAL ESTATE</p>
         <ul class="list-unstyled footer-service-list">
           <li><a href="/why-jaipur"><i class="fa fa-chevron-right"></i><span>Why Jaipur</span></a></li>
           <li><a href="/residential"><i class="fa fa-chevron-right"></i><span>Residential (Plots, Villa &amp; Flats)</span></a></li>
@@ -224,7 +227,7 @@ export const authenticFooterHtml = `<style>
 
       <!-- Column 5: INVESTMENT -->
       <div>
-        <h6 class="fw-bold text-uppercase text-white footer-heading">INVESTMENT</h6>
+        <p class="fw-bold text-uppercase text-white footer-heading">INVESTMENT</p>
         <ul class="list-unstyled footer-service-list">
           <li><a href="/why_investment"><i class="fa fa-chevron-right"></i><span>Why Investment</span></a></li>
           <li><a href="/mutual_funds"><i class="fa fa-chevron-right"></i><span>Mutual Fund &amp; SIP</span></a></li>
@@ -238,7 +241,7 @@ export const authenticFooterHtml = `<style>
 
       <!-- Column 6: INSURANCE -->
       <div>
-        <h6 class="fw-bold text-uppercase text-white footer-heading">INSURANCE</h6>
+        <p class="fw-bold text-uppercase text-white footer-heading">INSURANCE</p>
         <ul class="list-unstyled footer-service-list">
           <li><a href="/why_insurance"><i class="fa fa-chevron-right"></i><span>Why Insurance</span></a></li>
           <li><a href="/health"><i class="fa fa-chevron-right"></i><span>Health Insurance</span></a></li>
@@ -254,7 +257,7 @@ export const authenticFooterHtml = `<style>
 
       <!-- Column 7: TAX & COMPLIANCES -->
       <div>
-        <h6 class="fw-bold text-uppercase text-white footer-heading">TAX &amp; COMPLIANCES</h6>
+        <p class="fw-bold text-uppercase text-white footer-heading">TAX &amp; COMPLIANCES</p>
         <ul class="list-unstyled footer-service-list">
           <li><a href="/itr"><i class="fa fa-chevron-right"></i><span>ITR &amp; Audit</span></a></li>
           <li><a href="/gst"><i class="fa fa-chevron-right"></i><span>GST Registration</span></a></li>

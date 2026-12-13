@@ -143,7 +143,7 @@ function BlogsContent() {
                   style={{ textTransform: "none", color: "#ffffff", lineHeight: "1.25" }}
                   className="blog-hero-title text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-3.5 text-white leading-[1.25] py-1 overflow-visible"
                 >
-                  Expert Financial Insights &amp; Market Updates
+                  Financial Blogs in India &ndash; Expert Insights &amp; Market Updates
                 </h1>
 
                 <p
@@ -245,17 +245,18 @@ function BlogsContent() {
                   {/* Section label — tightly coupled with card */}
                   <div className="flex items-center gap-2.5 mb-2.5 sm:mb-3">
                     <span className="w-1.5 h-4 rounded-full bg-[#b69455]" />
-                    <span
+                    <h2
                       style={{
                         color: "#b69455",
                         fontSize: "12px",
                         fontWeight: "700",
                         letterSpacing: "0.12em",
-                        textTransform: "uppercase"
+                        textTransform: "uppercase",
+                        margin: 0
                       }}
                     >
-                      Featured Editorial
-                    </span>
+                      Featured Financial Article
+                    </h2>
                   </div>
 
                   {/* Editorial Card — Wide, horizontal two-column on desktop (41.67% / 58.33%) */}
@@ -326,7 +327,7 @@ function BlogsContent() {
                         </div>
 
                         {/* Headline: Serif font, 36-42px desktop, line-height 1.15-1.25, balanced wrap */}
-                        <h2
+                        <h3
                           style={{
                             fontFamily: "'Playfair Display', Georgia, Cambria, 'Times New Roman', serif",
                             textTransform: "none",
@@ -341,7 +342,7 @@ function BlogsContent() {
                           >
                             {formatEditorialTitle(featuredPost.title)}
                           </Link>
-                        </h2>
+                        </h3>
 
                         {/* Description: 16-18px body, line-height 1.6, left-aligned */}
                         <p className="text-[16px] lg:text-[17px] text-gray-600 leading-[1.6] line-clamp-3 mb-0">
@@ -420,7 +421,7 @@ function BlogsContent() {
                     className="text-2xl md:text-3xl font-bold"
                   >
                     {selectedCategory === "All"
-                      ? "All Financial Blogs"
+                      ? "Latest Financial Blogs & Investment Guides"
                       : `${selectedCategory} Insights`}
                   </h2>
                   <p className="text-xs md:text-sm text-gray-500 mt-1">
@@ -647,7 +648,7 @@ function BlogsContent() {
                   >
                     Complimentary Financial Advisory
                   </span>
-                  <h3
+                  <h2
                     style={{
                       textTransform: "none",
                       color: "#ffffff",
@@ -660,7 +661,7 @@ function BlogsContent() {
                     className="text-xl sm:text-2xl lg:text-[28px] font-bold"
                   >
                     Have a Question About Your Loans or Investments?
-                  </h3>
+                  </h2>
                   <p
                     style={{
                       color: "rgba(255, 255, 255, 0.9)",

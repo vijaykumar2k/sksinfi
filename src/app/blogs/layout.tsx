@@ -1,46 +1,60 @@
 import type { Metadata } from "next";
 
+const BLOGS_TITLE = "Financial Blogs in India: Loans & Investments | SKS INFI";
+const BLOGS_DESC =
+  "Explore financial blogs in India by SKS INFI covering loans, mutual funds, SIPs, insurance, taxation, real estate and financial planning for informed decisions.";
+
 export const metadata: Metadata = {
-  title: "Financial Knowledge & Insights Hub | SKS INFI Blogs",
-  description:
-    "Explore expert financial insights on home loans, business financing, mutual funds, SIP compounding, insurance planning, taxation, and real estate in Jaipur and across India.",
+  title: {
+    absolute: BLOGS_TITLE,
+  },
+  description: BLOGS_DESC,
   keywords: [
     "Financial Blogs Jaipur",
     "Loan Guide Jaipur",
     "Mutual Fund SIP Guide",
     "Taxation Tips India",
     "SKS INFI Blogs",
-    "Financial Planning Articles"
+    "Financial Planning Articles",
   ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   alternates: {
-    canonical: "https://www.sksinfi.com/blogs"
+    canonical: "https://www.sksinfi.com/blogs",
   },
   openGraph: {
-    title: "Financial Knowledge & Insights Hub | SKS INFI Blogs",
-    description:
-      "Explore expert financial insights on home loans, business financing, mutual funds, SIP compounding, insurance planning, taxation, and real estate in Jaipur and across India.",
+    title: BLOGS_TITLE,
+    description: BLOGS_DESC,
     url: "https://www.sksinfi.com/blogs",
     siteName: "SKS INFI",
-    locale: "en_US",
+    locale: "en_IN",
     type: "website",
     images: [
       {
         url: "https://www.sksinfi.com/img/aboutus.png",
-        alt: "SKS INFI Financial Insights Hub"
-      }
-    ]
+        alt: BLOGS_TITLE,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Financial Knowledge & Insights Hub | SKS INFI Blogs",
-    description:
-      "Explore expert financial insights on home loans, business financing, mutual funds, SIP compounding, insurance planning, taxation, and real estate in Jaipur and across India.",
-    images: ["https://www.sksinfi.com/img/aboutus.png"]
-  }
+    title: BLOGS_TITLE,
+    description: BLOGS_DESC,
+    images: ["https://www.sksinfi.com/img/aboutus.png"],
+  },
 };
 
 export default function BlogsLayout({
-  children
+  children,
 }: {
   children: React.ReactNode;
 }) {
