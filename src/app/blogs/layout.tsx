@@ -17,6 +17,9 @@ export const metadata: Metadata = {
     "SKS INFI Blogs",
     "Financial Planning Articles",
   ],
+  authors: [{ name: "SKS INFI" }],
+  creator: "SKS INFI",
+  publisher: "SKS INFI",
   robots: {
     index: true,
     follow: true,
@@ -41,15 +44,21 @@ export const metadata: Metadata = {
     images: [
       {
         url: "https://www.sksinfi.com/img/aboutus.png",
-        alt: BLOGS_TITLE,
+        alt: "SKS INFI Financial Insights Hub",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
+    site: "@infi_sks",
     title: BLOGS_TITLE,
     description: BLOGS_DESC,
-    images: ["https://www.sksinfi.com/img/aboutus.png"],
+    images: [
+      {
+        url: "https://www.sksinfi.com/img/aboutus.png",
+        alt: "SKS INFI Financial Insights Hub",
+      },
+    ],
   },
 };
 
