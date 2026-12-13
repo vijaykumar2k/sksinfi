@@ -71,18 +71,6 @@ export const metadata: Metadata = {
     description:
       "SKS INFI provides expert financial planning, investment, loan and insurance services as a trusted Financial Consultant in Jaipur. Contact us today for guidance.",
     images: ["https://www.sksinfi.com/img/aboutus.png"]
-  },
-  icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/icon.png", type: "image/png" },
-      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" }
-    ],
-    apple: [
-      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }
-    ],
-    shortcut: ["/favicon.ico"]
   }
 };
 
@@ -96,7 +84,7 @@ const globalSchema = {
       "url": "https://www.sksinfi.com/",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.sksinfi.com/img/logo.png"
+        "url": "https://www.sksinfi.com/img/sksl.jpg"
       },
       "description":
         "SKS INFI is a financial consultancy in Jaipur providing loan advisory, investment planning, insurance solutions, taxation services, NRI advisory and real estate consulting."
@@ -108,7 +96,8 @@ const globalSchema = {
       "name": "SKS INFI",
       "publisher": {
         "@id": "https://www.sksinfi.com/#organization"
-      }
+      },
+      "inLanguage": "en-IN"
     }
   ]
 };
@@ -119,7 +108,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en-IN" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -145,9 +134,9 @@ export default function RootLayout({
           rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
         />
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+        <link rel="icon" href="/favicon.ico" />
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <link rel="stylesheet" href="/css/legacy.css" />
 

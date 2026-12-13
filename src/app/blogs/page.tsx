@@ -47,24 +47,143 @@ function formatDate(d?: string): string {
   return trimmed;
 }
 
-function BlogsContent() {
-  const searchParams = useSearchParams();
-  const initialCategory = searchParams.get("category") || "All";
-  const initialSearch = searchParams.get("search") || "";
+const BLOGS_PAGE_SCHEMA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.sksinfi.com/#organization",
+      "name": "SKS INFI",
+      "url": "https://www.sksinfi.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.sksinfi.com/img/sksl.jpg"
+      },
+      "sameAs": [
+        "https://www.facebook.com/profile.php?id=61580467109664",
+        "https://www.instagram.com/sksinfi/",
+        "https://www.linkedin.com/in/sksinfi/",
+        "https://www.youtube.com/@sksinfi",
+        "https://x.com/infi_sks"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.sksinfi.com/#website",
+      "url": "https://www.sksinfi.com/",
+      "name": "SKS INFI",
+      "publisher": {
+        "@id": "https://www.sksinfi.com/#organization"
+      },
+      "inLanguage": "en-IN"
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://www.sksinfi.com/blogs#webpage",
+      "url": "https://www.sksinfi.com/blogs",
+      "name": "Financial Blogs in India: Loans & Investments | SKS INFI",
+      "description": "Explore financial blogs in India by SKS INFI covering loans, mutual funds, SIPs, insurance, taxation, real estate and financial planning for informed decisions.",
+      "isPartOf": {
+        "@id": "https://www.sksinfi.com/#website"
+      },
+      "publisher": {
+        "@id": "https://www.sksinfi.com/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://www.sksinfi.com/blogs#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.sksinfi.com/blogs#blog"
+      },
+      "inLanguage": "en-IN"
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://www.sksinfi.com/blogs#blog",
+      "name": "SKS INFI Financial Blogs",
+      "url": "https://www.sksinfi.com/blogs",
+      "publisher": {
+        "@id": "https://www.sksinfi.com/#organization"
+      },
+      "blogPost": [
+        {
+          "@id": "https://www.sksinfi.com/blogs/sip-investment-in-india#article"
+        },
+        {
+          "@id": "https://www.sksinfi.com/blogs/types-of-mutual-funds-india#article"
+        },
+        {
+          "@id": "https://www.sksinfi.com/blogs/mutual-funds-myths-facts#article"
+        }
+      ],
+      "inLanguage": "en-IN"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.sksinfi.com/blogs#articles",
+      "name": "Latest Financial Blogs",
+      "numberOfItems": 3,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "url": "https://www.sksinfi.com/blogs/sip-investment-in-india"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "url": "https://www.sksinfi.com/blogs/types-of-mutual-funds-india"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "url": "https://www.sksinfi.com/blogs/mutual-funds-myths-facts"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.sksinfi.com/blogs#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.sksinfi.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blogs",
+          "item": "https://www.sksinfi.com/blogs"
+        }
+      ]
+    }
+  ]
+};
 
-  const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
-  const [searchQuery, setSearchQuery] = useState<string>(initialSearch);
+function SearchParamsSync({
+  onSync
+}: {
+  onSync: (category: string | null, search: string | null) => void;
+}) {
+  const searchParams = useSearchParams();
+  useEffect(() => {
+    onSync(searchParams.get("category"), searchParams.get("search"));
+  }, [searchParams, onSync]);
+  return null;
+}
+
+function BlogsContent() {
+  const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [searchQuery, setSearchQuery] = useState<string>("");
   const [modalOpen, setModalOpen] = useState(false);
   const [modalCategory, setModalCategory] = useState<string | undefined>("Loans");
 
-  useEffect(() => {
-    if (searchParams.get("category")) {
-      setSelectedCategory(searchParams.get("category")!);
-    }
-    if (searchParams.get("search")) {
-      setSearchQuery(searchParams.get("search")!);
-    }
-  }, [searchParams]);
+  const handleParamSync = React.useCallback((cat: string | null, q: string | null) => {
+    if (cat) setSelectedCategory(cat);
+    if (q) setSearchQuery(q);
+  }, []);
 
   const [blogsList, setBlogsList] = useState<typeof BLOGS_DATA>(BLOGS_DATA);
 
@@ -113,6 +232,13 @@ function BlogsContent() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(BLOGS_PAGE_SCHEMA) }}
+      />
+      <Suspense fallback={null}>
+        <SearchParamsSync onSync={handleParamSync} />
+      </Suspense>
       {(Boolean(searchQuery) || (selectedCategory && selectedCategory !== "All")) && (
         <head>
           <meta name="robots" content="noindex, follow" />
@@ -758,9 +884,5 @@ function BlogsContent() {
 }
 
 export default function BlogsPage() {
-  return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading insights...</div>}>
-      <BlogsContent />
-    </Suspense>
-  );
+  return <BlogsContent />;
 }
