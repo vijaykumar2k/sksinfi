@@ -433,22 +433,10 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.sksinfi.com/insolvency-audit</loc>
-    <lastmod>2026-11-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.sksinfi.com/insolvency-compliances</loc>
-    <lastmod>2026-11-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://www.sksinfi.com/insolvency</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.sksinfi.com/new-car-loan</loc>

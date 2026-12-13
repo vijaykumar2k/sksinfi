@@ -272,24 +272,21 @@ export default function LegacyPageRenderer({ slug, initialData }: LegacyPageRend
         "GST Registration",
         "Firm & Company Set-up",
         "Statutory Compliances",
-        "Insolvency Audit",
-        "Insolvency Compliances"
+        "Insolvency Audit & Compliances"
       ],
       "Taxation": [
         "ITR & Audit",
         "GST Registration",
         "Firm & Company Set-up",
         "Statutory Compliances",
-        "Insolvency Audit",
-        "Insolvency Compliances"
+        "Insolvency Audit & Compliances"
       ],
       "A/CS & Tax": [
         "ITR & Audit",
         "GST Registration",
         "Firm & Company Set-up",
         "Statutory Compliances",
-        "Insolvency Audit",
-        "Insolvency Compliances"
+        "Insolvency Audit & Compliances"
       ],
       "Real Estate": [
         "Residential (Plots, Villa & Flats)",

@@ -96,16 +96,14 @@ const categoryProductsMap: Record<string, string[]> = {
     "GST Registration",
     "Firm & Company Set-up",
     "Statutory Compliances",
-    "Insolvency Audit",
-    "Insolvency Compliances"
+    "Insolvency Audit & Compliances"
   ],
   "Taxation": [
     "ITR & Audit",
     "GST Registration",
     "Firm & Company Set-up",
     "Statutory Compliances",
-    "Insolvency Audit",
-    "Insolvency Compliances"
+    "Insolvency Audit & Compliances"
   ],
   "Real Estate": [
     "Residential (Plots, Villa & Flats)",

@@ -70,18 +70,33 @@ const nextConfig: NextConfig = {
         statusCode: 301,
       },
       {
+        source: "/insolvency-audit",
+        destination: "/insolvency",
+        statusCode: 301,
+      },
+      {
         source: "/insolvencyaudit",
-        destination: "/insolvency-audit",
+        destination: "/insolvency",
         statusCode: 301,
       },
       {
         source: "/insolvency-auditing",
-        destination: "/insolvency-audit",
+        destination: "/insolvency",
+        statusCode: 301,
+      },
+      {
+        source: "/insolvency-compliances",
+        destination: "/insolvency",
         statusCode: 301,
       },
       {
         source: "/insolvency-compliance",
-        destination: "/insolvency-compliances",
+        destination: "/insolvency",
+        statusCode: 301,
+      },
+      {
+        source: "/insolvency-audit-compliances",
+        destination: "/insolvency",
         statusCode: 301,
       },
       {

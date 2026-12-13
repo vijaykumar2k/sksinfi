@@ -170,15 +170,13 @@ const NAV_ITEMS: NavItem[] = [
     dropdownAlign: "right",
     subtitle: "Tax Planning, Corporate Setup & Compliances",
     children: [
-      { label: "Accounts", href: "/accounts" },
       { label: "Taxation", href: "/taxation" },
       { label: "GST Registration", href: "/gst" },
       { label: "ITR & Audit", href: "/itr" },
       { label: "Litigation", href: "/litigation" },
       { label: "Firm & Company Set-up", href: "/firm-company-setup" },
       { label: "Statutory Compliances", href: "/statutory-compliances" },
-      { label: "Insolvency Audit", href: "/insolvency-audit" },
-      { label: "Insolvency Compliances", href: "/insolvency-compliances" }
+      { label: "Insolvency Audit & Compliances", href: "/insolvency" }
     ]
   },
   {
