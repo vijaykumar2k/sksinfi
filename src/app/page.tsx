@@ -24,10 +24,15 @@ const pagesData = pagesDataRaw as Record<
 >;
 
 export const metadata: Metadata = {
-  title: "Financial Consultant in Jaipur | Trusted SKS INFI Experts",
+  title: {
+    absolute: "Financial Services in India | SKS INFI Financial Consultancy"
+  },
   description:
-    "SKS INFI provides expert financial planning, investment, loan and insurance services as a trusted Financial Consultant in Jaipur. Contact us today for guidance.",
+    "SKS INFI offers Financial Consultancy in Rajasthan, covering loans, MSME funding, investments, insurance, taxation, real estate and financial services for NRIs.",
   keywords: [
+    "Financial Services in India",
+    "SKS INFI Financial Consultancy",
+    "Financial Consultancy in Rajasthan",
     "Financial Consultant in Jaipur",
     "Financial Advisor in Jaipur",
     "Home Loan Jaipur",
@@ -39,9 +44,9 @@ export const metadata: Metadata = {
     canonical: "https://www.sksinfi.com/"
   },
   openGraph: {
-    title: "Financial Consultant in Jaipur | Trusted SKS INFI Experts",
+    title: "Financial Services in India | SKS INFI Financial Consultancy",
     description:
-      "SKS INFI provides expert financial planning, investment, loan and insurance services as a trusted Financial Consultant in Jaipur. Contact us today for guidance.",
+      "SKS INFI offers Financial Consultancy in Rajasthan, covering loans, MSME funding, investments, insurance, taxation, real estate and financial services for NRIs.",
     url: "https://www.sksinfi.com/",
     siteName: "SKS INFI",
     locale: "en_US",
@@ -51,15 +56,15 @@ export const metadata: Metadata = {
         url: "https://www.sksinfi.com/img/aboutus.png",
         width: 1200,
         height: 630,
-        alt: "SKS INFI Financial Consultant in Jaipur"
+        alt: "SKS INFI Financial Consultancy"
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    title: "Financial Consultant in Jaipur | Trusted SKS INFI Experts",
+    title: "Financial Services in India | SKS INFI Financial Consultancy",
     description:
-      "SKS INFI provides expert financial planning, investment, loan and insurance services as a trusted Financial Consultant in Jaipur. Contact us today for guidance.",
+      "SKS INFI offers Financial Consultancy in Rajasthan, covering loans, MSME funding, investments, insurance, taxation, real estate and financial services for NRIs.",
     images: ["https://www.sksinfi.com/img/aboutus.png"]
   }
 };
