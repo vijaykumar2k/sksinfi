@@ -26,44 +26,56 @@ const pagesData = pagesDataRaw as Record<
 const page = pagesData["about"];
 
 export const metadata: Metadata = {
-  title: page?.title || "Financial Consultancy in India | Trusted SKS INFI Experts",
+  title: {
+    absolute:
+      page?.title ||
+      "Financial Consultant in India | SKS INFI Financial Consultancy"
+  },
   description:
     page?.metaDescription ||
-    "Choose SKS INFI as your Financial Service Provider in India for financial planning, investments, insurance, taxation and wealth management guidance now today.",
+    "SKS INFI is a trusted Financial Consultancy Firm in Rajasthan & Gujarat and a leading Financial Service Provider in India for complete Financial Solutions in India.",
   keywords: [
-    "Financial Consultancy in India",
+    "Financial Consultant in India",
     "Financial Service Provider in India",
-    "Financial Consultant in Jaipur",
-    "SKS INFI About Us"
+    "Financial Consultancy Firm in Rajasthan",
+    "Financial Solutions in India",
+    "Financial Advisory Rajasthan and Gujarat",
+    "SKS INFI"
   ],
   alternates: {
     canonical: "https://www.sksinfi.com/about"
   },
   openGraph: {
-    title: page?.ogTitle || page?.title || "Financial Consultancy in India | Trusted SKS INFI Experts",
+    title:
+      page?.ogTitle ||
+      page?.title ||
+      "Financial Consultant in India | SKS INFI Financial Consultancy",
     description:
       page?.ogDescription ||
       page?.metaDescription ||
-      "Choose SKS INFI as your Financial Service Provider in India for financial planning, investments, insurance, taxation and wealth management guidance now today.",
+      "SKS INFI is a trusted Financial Consultancy Firm in Rajasthan & Gujarat and a leading Financial Service Provider in India for complete Financial Solutions in India.",
     url: "https://www.sksinfi.com/about",
     siteName: "SKS INFI",
-    locale: "en_US",
+    locale: "en_IN",
     type: "website",
     images: [
       {
-        url: page?.ogImage || "https://www.sksinfi.com/images/aboutus.png",
-        alt: "About SKS INFI Loan Consultant in Jaipur"
+        url: "https://www.sksinfi.com/img/aboutus.png",
+        alt: "SKS INFI — Financial Consultancy Firm in Rajasthan & Financial Consultant in India"
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    title: page?.twitterTitle || page?.title || "Financial Consultancy in India | Trusted SKS INFI Experts",
+    title:
+      page?.twitterTitle ||
+      page?.title ||
+      "Financial Consultant in India | SKS INFI Financial Consultancy",
     description:
       page?.twitterDescription ||
       page?.metaDescription ||
-      "Choose SKS INFI as your Financial Service Provider in India for financial planning, investments, insurance, taxation and wealth management guidance now today.",
-    images: [page?.twitterImage || "https://www.sksinfi.com/images/aboutus.png"]
+      "SKS INFI is a trusted Financial Consultancy Firm in Rajasthan & Gujarat and a leading Financial Service Provider in India for complete Financial Solutions in India.",
+    images: ["https://www.sksinfi.com/img/aboutus.png"]
   }
 };
 
